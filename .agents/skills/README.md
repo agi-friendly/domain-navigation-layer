@@ -16,15 +16,15 @@ paths:
 ## Purpose
 - This directory is the source of truth for agent behavior guides.
 - Every AI ultimately reads `.agents/skills/{skill}/SKILL.md`.
-- Each agent's `skills/*/SKILL.md` is a short routing wrapper kept only for tool compatibility.
+- Claude Code uses `.claude/skills` as a thin compatibility router to the shared canonical skills.
 - Portable DNL executables and their detailed guides live in `scripts/dnl`.
-- Codex and the Antigravity/Gemini family reference `.agents/skills` directly, without repo-local wrappers.
+- Tools that discover `.agents/skills` directly need no wrappers; see `@multi-agent-skill-guide.md` for the compatibility list and conditions.
 - `.codex`, `.antigravity`, `GEMINI.md`, `.kiro`, and `.windsurfrules` are not active surfaces today, so do not create new ones.
 
 ## Common usage order
 1. Read the root `AGENTS.md` first.
 2. Read `README.md` and `docs/` only for public explanation, onboarding, or README/docs work.
-3. If a wrapper file is maintained for the current AI (`<agent>/skills/{skill}/SKILL.md`), use it only as a short router.
+3. Claude Code uses `.claude/skills/{skill}/SKILL.md` as a short router; Cursor and GitHub Copilot discover `.agents/skills` directly.
 4. Read the canonical skill document (`.agents/skills/{skill}/SKILL.md`) and load only the referenced guide, tool, or supporting file you need.
 5. Run official DNL executables from `scripts/dnl`.
 

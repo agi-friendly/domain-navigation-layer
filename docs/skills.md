@@ -36,15 +36,14 @@ In this starter, the canonical skill source is:
 .agents/skills/
 ```
 
-Tool-specific folders can wrap that source:
+Claude Code uses a compatibility wrapper folder:
 
 ```text
 .claude/skills/
-.cursor/skills/
-.github/skills/
 ```
 
-Those wrapper folders exist because different tools may expect different local paths.
+Cursor and GitHub Copilot discover `.agents/skills` directly, so the starter does not keep wrappers for them.
+The presence of `.claude/skills` does not limit support to Claude Code. See the [multi-agent skill guide](../.agents/skills/multi-agent-skill-guide.md) for documented discovery compatibility, official references, and conditional integrations.
 The starter keeps wrappers thin and puts the canonical agent behavior in `.agents/skills/{skill-name}/SKILL.md`.
 For portable DNL tools, `SKILL.md` routes to the executable and detailed guide under `scripts/dnl/`.
 
@@ -53,8 +52,6 @@ That keeps one source of truth:
 ```text
 .agents/skills/dnl-builder/SKILL.md
   <- .claude/skills/dnl-builder/SKILL.md
-  <- .cursor/skills/dnl-builder/SKILL.md
-  <- .github/skills/dnl-builder/SKILL.md
 ```
 
 You own your repository after copying or downloading this starter. You can use a different shape. This guide describes the starter's bias: one canonical skill, many thin wrappers when needed.
@@ -85,7 +82,7 @@ Use these boundaries:
 | `scripts/dnl/` | Provides portable executables and detailed command guides |
 | `.agents/skills/` | Provides thin behavior guides and compatibility shims |
 | `tests/dnl/` | Verifies portable tree/query/QA/maintenance behavior and compatibility shims |
-| `.claude/`, `.cursor/`, `.github/` | Optional wrappers for specific agent tools |
+| `.claude/skills/` | Thin Claude Code compatibility wrappers |
 
 The same idea in one line:
 
@@ -199,7 +196,7 @@ Start small.
 4. List the first files to read.
 5. List the command or workflow.
 6. Add verification.
-7. Add wrappers only for the tools you actually use.
+7. Add a thin Claude Code wrapper if you keep that integration; tools that discover `.agents/skills` directly need no wrapper.
 
 Example:
 
@@ -235,7 +232,7 @@ Report:
 
 ## Wrapper Pattern
 
-If an agent tool needs its own skill folder, create a short wrapper that routes back to the canonical skill.
+The starter keeps Claude Code wrappers because its documented project skill path is `.claude/skills`. Do not add wrappers for tools that discover `.agents/skills` directly. A wrapper routes back to the canonical skill.
 
 Example:
 

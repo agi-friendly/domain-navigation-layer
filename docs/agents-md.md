@@ -151,7 +151,7 @@ If this starter keeps `.agents/skills/`, tell the agent that this is the canonic
 
 ```md
 - If the task mentions a skill, use `.agents/skills/{skill}/SKILL.md` as the canonical source.
-- Treat `.claude/`, `.cursor/`, and `.github/` skill files as thin wrappers when they exist.
+- Treat `.claude/skills` files as thin wrappers to `.agents/skills`; tools that discover the shared directory directly need no wrappers.
 ```
 
 Do not duplicate full skill instructions inside `AGENTS.md`.

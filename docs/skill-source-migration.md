@@ -77,7 +77,7 @@ Before moving files, choose the target canonical home.
 
 | Canonical home | Good fit |
 | --- | --- |
-| `.agents/skills/` | You want one tool-neutral source that multiple agents can wrap |
+| `.agents/skills/` | You want one shared source that compatible tools discover directly |
 | `.claude/skills/` | The repository is Claude-first and you want Claude's folder to remain primary |
 | `.cursor/skills/` | The repository is Cursor-first and Cursor should remain the primary skill surface |
 | `.github/skills/` | The repository mainly uses GitHub Copilot or GitHub-native agents |
@@ -120,14 +120,12 @@ Use this when you want the DNL starter shape:
 ```text
 .agents/skills/        canonical
 .claude/skills/        wrapper
-.cursor/skills/        wrapper
-.github/skills/        wrapper
 ```
 
 High-level steps:
 
 1. Copy or move full skill bodies into `.agents/skills/<skill-name>/`.
-2. Convert tool-specific skill files into thin wrappers.
+2. Preserve unique instructions in the canonical skills. Keep thin wrappers only where required for discovery, such as Claude Code; remove redundant Cursor and GitHub Copilot wrappers.
 3. Update `AGENTS.md` so agents read `.agents/skills/{skill}/SKILL.md` as canonical.
 4. Update public docs that describe the skill source.
 5. Update scripts, tests, and generated index commands that reference old paths.
@@ -211,7 +209,9 @@ These runtime paths stay stable even if the canonical AI behavior guide moves to
 
 ## Wrapper Template
 
-Use a wrapper only when the tool expects its own skill path.
+Use a wrapper only when the tool expects its own skill path. For this starter, keep `.claude/skills` wrappers; Cursor and GitHub Copilot discover `.agents/skills` directly. See the [multi-agent skill guide](../.agents/skills/multi-agent-skill-guide.md) for discovery compatibility and conditions.
+
+The alternative canonical homes and Mode B above describe owner-selected migrations, not additional wrapper requirements for this starter.
 
 ```md
 ---
@@ -243,7 +243,7 @@ Task:
 - Inventory `.agents/skills`, `.claude/skills`, `.cursor/skills`, `.github/skills`, and any `SKILLS/` folder.
 - Classify each skill surface as canonical, wrapper, duplicate, legacy, or unrelated.
 - Move full skill bodies into `.agents/skills/<skill-name>/`.
-- Convert supported tool-specific skill files into thin wrappers.
+- Preserve unique instructions before removing duplicates. Keep thin wrappers only where discovery requires them; do not create Cursor or GitHub Copilot wrappers for `.agents/skills`.
 - Update AGENTS.md, docs, DNL-system authoring docs, scripts, tests, and generated indexes that reference old skill paths.
 - Search for stale old paths.
 - Run verification.
