@@ -42,7 +42,7 @@ The canonical agent behavior source is:
 .agents/skills/
 ```
 
-Tool-specific folders such as `.claude/`, `.cursor/`, and `.github/` keep thin wrappers for environments that expect their own skill locations.
+`.claude/skills/` keeps thin Claude Code wrappers. Cursor and GitHub Copilot discover the shared `.agents/skills` directly. Other files under `.cursor/` and `.github/` provide tool configuration rather than skill mirrors.
 
 Those wrappers should route back to `.agents/skills` instead of duplicating the full instructions.
 
