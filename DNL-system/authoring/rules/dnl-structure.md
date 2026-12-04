@@ -27,7 +27,7 @@ DNL-system/                        # system, authoring, and workflow rules
   boundaries/
   templates/
 
-.agents/skills/                    # tool entrypoints used by agents
+.agents/skills/                    # agent behavior guides
   dnl-builder/
   dnl-query/
   tree/
@@ -77,7 +77,7 @@ sample-product/
 - `docs/` holds the public explanation and onboarding flow.
 - `DNL-system/` holds the rules that keep the documentation layer coherent.
 - `scripts/dnl/` holds portable DNL executables and detailed guides shared by people and agents.
-- `.agents/skills/` holds thin agent behavior guides and compatibility shims.
+- `.agents/skills/` holds thin agent behavior guides.
 - `tests/dnl/` holds portable DNL tooling tests.
 - `.repo-history/` stores historical context separately from the main docs.
 - Optional domain layers such as `example-company` and `sample-product` belong to the repository-specific knowledge tree, not the public landing page.
@@ -99,6 +99,5 @@ If the task is about maintaining DNL itself, read `DNL-system/README.md` first.
 Only move into optional domain layers after the target layer is known.
 
 The official tree, query, QA, and maintenance commands use `scripts/dnl`.
-Legacy executable paths under `.agents/skills` are compatibility shim surfaces only.
 Generated indexes and QA reports may remain under ignored `.agents/skills`
 runtime paths; generated-state location is independent of source ownership.

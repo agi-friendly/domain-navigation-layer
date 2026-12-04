@@ -196,23 +196,6 @@ class DnlQueryTest(unittest.TestCase):
             tags = json.loads(completed.stdout)
             self.assertEqual(tags[0], {"tag": "glossary-dnl", "count": 2})
 
-    def test_legacy_skill_path_shims_to_script_tool(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            self.write_index(root)
-            script = Path(__file__).resolve().parents[2] / ".agents" / "skills" / "dnl-query" / "dnl_query.py"
-
-            completed = subprocess.run(
-                [sys.executable, str(script), "--root", str(root), "tags"],
-                text=True,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                check=False,
-            )
-
-            self.assertEqual(completed.returncode, 0, completed.stderr)
-            self.assertIn("glossary-dnl 2", completed.stdout)
-
     def test_docs_lists_documents_for_tag_in_text_paths_and_jsonl_formats(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -26,7 +26,6 @@ paths:
 - If the task mentions a skill, use `.agents/skills/{skill}/SKILL.md` as the source of truth.
 - Read `@skills-readme.md` and `@multi-agent-skill-guide.md` only when you need the shared skill catalog or wrapper-maintenance rules.
 - Use `@dnl-tooling.md` as the portal for the official tree, query, QA, and maintenance executables under `scripts/dnl`.
-- Treat retained executables under `.agents/skills/tree`, `.agents/skills/dnl-query`, and `.agents/skills/dnl-builder` as compatibility shims only.
 - Generated tag/link indexes and QA reports remain ignored runtime artifacts under `.agents/skills`; runtime state does not define source ownership.
 - If indexes are missing or stale, rebuild them with `scripts/dnl/dnl_util.py`; do not commit generated index files.
 

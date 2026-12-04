@@ -15,5 +15,3 @@ paths:
 - Run the official executable at `@query.py`.
 - Read the full command and output guide at `@query.md`.
 - Use `@dnl-builder.md` to build or refresh indexes, edit DNL, or run QA.
-
-The retained `dnl_query.py` file in this directory is a compatibility shim only.

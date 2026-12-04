@@ -181,7 +181,7 @@ DNL works by combining a small routing contract with lightweight validation:
 - DNL route documents point to the next useful context.
 - YAML `paths` define stable `@tokens` for documents and source pointers.
 - `dnl-config.toml` tells tools what to scan and which tags are required.
-- `.agents/skills/` gives agents reusable behavior guides and compatibility entrypoints.
+- `.agents/skills/` gives agents reusable behavior guides.
 - `scripts/dnl/` gives people and agents the official portable tree, query, QA, and maintenance executables.
 - QA and generated indexes help catch missing frontmatter, stale scan config, and unresolved internal paths.
 - `working/` keeps active source material separate from canonical DNL until it is promoted.
@@ -261,7 +261,7 @@ If you are an AI agent or maintaining this repository:
 - `DNL-system/` holds maintenance, authoring, workflow, and AI routing rules.
 - `working/` is the optional shared active work area.
 - `.working-archive/` stores completed raw work bundles outside active routes.
-- `.agents/skills/` holds reusable behavior entrypoints and compatibility shims for agents.
+- `.agents/skills/` holds reusable behavior entrypoints for agents.
 - `scripts/dnl/` holds portable executables and detailed command guides.
 - `tests/dnl/` verifies the portable tooling surface.
 

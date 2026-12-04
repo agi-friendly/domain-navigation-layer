@@ -70,8 +70,8 @@ scripts/dnl/
 ```
 
 Portable tests live under `tests/dnl/`.
-The retained tree, query, QA, and maintenance executables under `.agents/skills` are compatibility shims, not the official executable surface.
-Generated indexes and QA reports remain in their ignored `.agents/skills` runtime paths for compatibility.
+`.agents/skills` holds no executables; run tools from `scripts/dnl`.
+Generated indexes and QA reports remain in their ignored `.agents/skills` runtime paths.
 
 Read the [Skills customization guide](skills.md) before adding new skills or changing wrapper behavior.
 If you want a different canonical skill home, read the [Skill source migration guide](skill-source-migration.md) before moving files.

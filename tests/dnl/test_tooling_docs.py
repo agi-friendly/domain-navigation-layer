@@ -4,7 +4,6 @@ import re
 import subprocess
 import tomllib
 import unittest
-from dataclasses import dataclass
 from pathlib import Path
 
 
@@ -22,73 +21,6 @@ QA_LEGACY = repo_path(".agents", "skills", "dnl-builder", "qa.py")
 UTIL_LEGACY = repo_path(".agents", "skills", "dnl-builder", "dnl_util.py")
 LEGACY_PATHS = (TREE_LEGACY, QUERY_LEGACY, QA_LEGACY, UTIL_LEGACY)
 
-
-@dataclass(frozen=True)
-class AllowedLegacyReference:
-    file: str
-    legacy_path: str
-    exact_context: str
-    occurrences: int = 1
-
-
-ALLOWED_LEGACY_REFERENCES = (
-    AllowedLegacyReference(
-        TREE_LEGACY,
-        TREE_LEGACY,
-        f'LEGACY_PATH = "{TREE_LEGACY}"',
-    ),
-    AllowedLegacyReference(
-        QUERY_LEGACY,
-        QUERY_LEGACY,
-        f'LEGACY_PATH = "{QUERY_LEGACY}"',
-    ),
-    AllowedLegacyReference(
-        QA_LEGACY,
-        QA_LEGACY,
-        f'LEGACY_PATH = "{QA_LEGACY}"',
-    ),
-    AllowedLegacyReference(
-        UTIL_LEGACY,
-        UTIL_LEGACY,
-        f'LEGACY_PATH = "{UTIL_LEGACY}"',
-    ),
-    AllowedLegacyReference(
-        repo_path(".agents", "skills", "dnl-builder", "README.md"),
-        QA_LEGACY,
-        (
-            f"`{QA_LEGACY}` and\n"
-            f"`{UTIL_LEGACY}` are temporary compatibility shims."
-        ),
-    ),
-    AllowedLegacyReference(
-        repo_path(".agents", "skills", "dnl-builder", "README.md"),
-        UTIL_LEGACY,
-        (
-            f"`{QA_LEGACY}` and\n"
-            f"`{UTIL_LEGACY}` are temporary compatibility shims."
-        ),
-    ),
-    AllowedLegacyReference(
-        repo_path("tests", "dnl", "test_compatibility_shims.py"),
-        TREE_LEGACY,
-        f'("{TREE_LEGACY}", "scripts/dnl/tree.py")',
-    ),
-    AllowedLegacyReference(
-        repo_path("tests", "dnl", "test_compatibility_shims.py"),
-        QUERY_LEGACY,
-        f'("{QUERY_LEGACY}", "scripts/dnl/query.py")',
-    ),
-    AllowedLegacyReference(
-        repo_path("tests", "dnl", "test_compatibility_shims.py"),
-        QA_LEGACY,
-        f'("{QA_LEGACY}", "scripts/dnl/qa.py")',
-    ),
-    AllowedLegacyReference(
-        repo_path("tests", "dnl", "test_compatibility_shims.py"),
-        UTIL_LEGACY,
-        f'("{UTIL_LEGACY}", "scripts/dnl/dnl_util.py")',
-    ),
-)
 
 PORTABLE_DOCS = (
     REPO_ROOT / ".agents/skills/README.md",
@@ -148,7 +80,6 @@ class PortableToolingDocsTest(unittest.TestCase):
                 text = skill_path.read_text(encoding="utf-8")
                 self.assertIn(script, text)
                 self.assertIn(guide, text)
-                self.assertIn("compatibility shim", text)
                 self.assertLessEqual(len(text.splitlines()), line_limit)
 
     def test_builder_skill_routes_to_canonical_rules_and_script_guides(self) -> None:
@@ -223,16 +154,12 @@ class PortableToolingDocsTest(unittest.TestCase):
             migration_guide,
         )
 
-    def test_legacy_paths_have_exact_compatibility_contexts_only(self) -> None:
+    def test_retired_skill_cli_paths_stay_removed(self) -> None:
+        # The skill-side shims were retired; agents and automation must call
+        # scripts/dnl directly, so the old paths must not come back as files
+        # or as references in tracked documents and code.
         completed = subprocess.run(
-            [
-                "git",
-                "ls-files",
-                "--cached",
-                "--others",
-                "--exclude-standard",
-                "-z",
-            ],
+            ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
             cwd=REPO_ROOT,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
@@ -241,51 +168,23 @@ class PortableToolingDocsTest(unittest.TestCase):
         )
         self.assertEqual(completed.returncode, 0, completed.stderr)
 
-        allowed = {
-            (item.file, item.legacy_path): item
-            for item in ALLOWED_LEGACY_REFERENCES
-        }
-        self.assertEqual(len(allowed), len(ALLOWED_LEGACY_REFERENCES))
-
-        observed: set[tuple[str, str]] = set()
+        this_file = repo_path("tests", "dnl", "test_tooling_docs.py")
         violations: list[str] = []
+        for legacy_path in LEGACY_PATHS:
+            if (REPO_ROOT / legacy_path).exists():
+                violations.append(f"retired path exists: {legacy_path}")
         for relative_path in filter(None, completed.stdout.split("\0")):
             candidate = REPO_ROOT / relative_path
-            if not candidate.is_file():
+            if relative_path == this_file or not candidate.is_file():
                 continue
             try:
                 text = candidate.read_text(encoding="utf-8")
             except UnicodeDecodeError:
                 continue
-
             for legacy_path in LEGACY_PATHS:
-                occurrence_count = text.count(legacy_path)
-                if occurrence_count == 0:
-                    continue
-                item = allowed.get((relative_path, legacy_path))
-                if item is None:
-                    violations.append(
-                        f"unexpected legacy path: {relative_path}: {legacy_path}"
-                    )
-                    continue
-                observed.add((relative_path, legacy_path))
-                if occurrence_count != item.occurrences:
-                    violations.append(
-                        f"unexpected count: {relative_path}: {legacy_path}: "
-                        f"expected {item.occurrences}, found {occurrence_count}"
-                    )
-                if text.count(item.exact_context) != 1:
-                    violations.append(
-                        f"missing exact context: {relative_path}: {legacy_path}"
-                    )
-
-        missing = set(allowed) - observed
-        violations.extend(
-            f"missing allowed compatibility reference: {path}: {legacy}"
-            for path, legacy in sorted(missing)
-        )
+                if legacy_path in text:
+                    violations.append(f"retired path referenced: {relative_path}: {legacy_path}")
         self.assertEqual(violations, [])
-
 
 if __name__ == "__main__":
     unittest.main()
