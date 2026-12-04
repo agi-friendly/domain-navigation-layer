@@ -1,7 +1,7 @@
 ---
 name: dnl-builder
-description: DNL 문서 작업 시 DNL-system/authoring 정본으로 라우팅하고 QA까지 수행하는 스킬
+description: Use when creating, editing, restructuring, promoting, or validating canonical DNL documents and their routing
 ---
 
-read `AGENTS.md` of root directory and get the information about the project.
-then, read `{@dnl-root}/.agents/skills/dnl-builder/SKILL.md` as the canonical skill source.
+Read the root `AGENTS.md` first.
+Then read `{@dnl-root}/.agents/skills/dnl-builder/SKILL.md` as the source of truth for this skill.

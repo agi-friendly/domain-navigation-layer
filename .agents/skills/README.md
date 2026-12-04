@@ -34,7 +34,6 @@ paths:
 - `scripts/dnl/{tool}.py`: official portable executable for people and agents.
 - `scripts/dnl/{tool}.md`: detailed options, examples, and troubleshooting.
 - `.agents/skills/{skill}/SKILL.md`: thin agent activation and behavior guide.
-- Retained tree, query, QA, and maintenance executables under `.agents/skills`: compatibility shims only.
 - `tests/dnl/`: portable tooling tests.
 
 ## Multi-agent guide

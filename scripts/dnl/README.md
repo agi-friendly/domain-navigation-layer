@@ -39,13 +39,6 @@ Source ownership does not change the existing ignored runtime-state locations:
 - tag and link indexes: `.agents/skills/dnl-query/{tag-index,link-index}/`
 - QA report: `.agents/skills/dnl-builder/reports/qa-report.md`
 
-## Compatibility
-
-Retained executable paths under `.agents/skills` are temporary compatibility
-shims for older automation and agent memory. They warn on stderr and delegate
-to the canonical scripts. New documentation and commands must use
-`scripts/dnl`.
-
 ## Windows UTF-8
 
 Use Python UTF-8 mode when needed:

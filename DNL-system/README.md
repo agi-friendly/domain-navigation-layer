@@ -46,8 +46,8 @@ This directory holds the maintenance guidance that keeps the documentation layer
 
 `DNL-system` defines the rules.
 `scripts/dnl` is the official executable and detailed-guide surface for people and agents.
-`.agents/skills` provides thin agent behavior guides and compatibility shims.
-Generated indexes and QA reports remain under ignored `.agents/skills` runtime paths for compatibility; those paths do not own the implementation.
+`.agents/skills` provides thin agent behavior guides.
+Generated indexes and QA reports remain under ignored `.agents/skills` runtime paths; those paths do not own the implementation.
 
 ## Public reader docs
 

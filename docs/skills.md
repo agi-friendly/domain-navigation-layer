@@ -11,7 +11,7 @@ Use this rule:
 ```text
 DNL-system defines the rules.
 scripts/dnl provides portable executables and detailed guides.
-.agents/skills provides agent behavior guides and compatibility shims.
+.agents/skills provides agent behavior guides.
 ```
 
 ## What Skills Are For
@@ -80,8 +80,8 @@ Use these boundaries:
 | `DNL-system/` | Defines DNL operating and authoring rules |
 | `DNL/`, `products/`, `projects/` | Stores project or domain knowledge |
 | `scripts/dnl/` | Provides portable executables and detailed command guides |
-| `.agents/skills/` | Provides thin behavior guides and compatibility shims |
-| `tests/dnl/` | Verifies portable tree/query/QA/maintenance behavior and compatibility shims |
+| `.agents/skills/` | Provides thin behavior guides |
+| `tests/dnl/` | Verifies portable tree/query/QA/maintenance behavior |
 | `.claude/skills/` | Thin Claude Code compatibility wrappers |
 
 The same idea in one line:
