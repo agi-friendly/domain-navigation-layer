@@ -62,11 +62,25 @@ def read_local_git(checkout: Path, *args: str) -> list[str]:
     return result.stdout.splitlines()
 
 
+def _upstream_matches(checkout: Path, expected: tuple[str, int | None, str]) -> bool:
+    """Use a single local upstream only to explain an origin mismatch."""
+    try:
+        urls = read_local_git(checkout, "config", "--local", "--no-includes", "--get-all", "remote.upstream.url")
+        return len(urls) == 1 and normalize_remote_url(urls[0]) == expected
+    except IdentityError:
+        return False
+
+
 def verify_checkout(checkout: Path, expected_url: str) -> None:
     expected = normalize_remote_url(expected_url)
     roots = read_local_git(checkout, "rev-parse", "--show-toplevel")
     if len(roots) != 1 or Path(roots[0]).resolve() != checkout.resolve():
         raise IdentityError("The selected directory is not the exact checkout root")
     urls = read_local_git(checkout, "config", "--local", "--no-includes", "--get-all", "remote.origin.url")
-    if len(urls) != 1 or normalize_remote_url(urls[0]) != expected:
-        raise IdentityError("The selected checkout's origin does not match the configured repository identity")
+    if len(urls) == 1 and normalize_remote_url(urls[0]) == expected:
+        return
+    message = "The selected checkout's origin does not match the configured repository identity"
+    if len(urls) == 1 and _upstream_matches(checkout, expected):
+        message += (". A matching upstream suggests a possible fork. Confirm the intended "
+                    "checkout explicitly. This token still requires a matching origin.")
+    raise IdentityError(message)

@@ -3,6 +3,7 @@ name: "DNL Authoring Playbook (for AI-assisted writing)"
 status: "draft"
 tags: ["playbook-dnl", "dnl-builder"]
 paths:
+  "@evidence.md": "{@DNL-system}/ai/source-evidence.md"
   "@markdown-rule.md": "{@DNL-system}/authoring/rules/markdown-rule.md"
   "@yaml-frontmatter-rule.md": "{@DNL-system}/authoring/rules/yaml-frontmatter-rule.md"
   "@multi-dnl-authority.md": "{@DNL-system}/authoring/rules/multi-dnl-authority.md"
@@ -26,7 +27,7 @@ Read:
 1. `@markdown-rule.md`
 2. `@yaml-frontmatter-rule.md`
 3. `@multi-dnl-authority.md`
-4. If the work includes `working`, promotion, archive, or history cleanup: read `@workflow-root.md`, then choose the specific rule:
+4. For DNL bundle, promotion, archive or repository history work: read `@workflow-root.md`, then choose the specific rule:
    - `@working-authoring-rule.md` for creating, registering, or editing working bundles
    - `@working-to-dnl.md` for promotion or absorption into canonical DNL
    - `@working-to-archive.md` for archive movement decisions
@@ -47,6 +48,14 @@ Core principles:
 - Implementation/domain documents should own processing rules, storage behavior, and source evidence.
 - Avoid duplicating the same assertion across several files.
 - If repeated long paths hurt readability, optionally use directory aliases as described in `@yaml-frontmatter-rule.md`. There is no required count or bulk conversion of existing documents.
+
+Before closing a change, replay one realistic question from the entry
+point. Can the next reader find the owner, reason, relevant exception,
+source and check without reading unrelated history? Use `@evidence.md`
+to distinguish those claims. If a portal has become a manual, two pages
+own the same rule, or the answer lives only in old notes, repair the
+affected route within scope or name the gap. Avoid creating empty layers
+to match an example.
 
 Promotion or maintenance is complete only when:
 

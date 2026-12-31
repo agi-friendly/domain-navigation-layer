@@ -1,8 +1,15 @@
 # Core Concept
 
-DNL is connected Markdown for AI navigation.
+A Domain Navigation Layer (DNL) preserves the knowledge a teammate needs to understand and plan a
+change. Code can show that an exporter writes an empty column. The team
+may also know that another system depends on its position. The
+[CSV decision](../DNL-example/decisions/csv-column.md) connects that reason
+to a concrete check.
 
-It is not a note app, a wiki product, or a fixed company hierarchy. It is an information architecture pattern that helps an AI agent load the right context in the right order.
+Record the intended behavior, its rationale and exceptions, where to
+inspect the implementation and how to verify it. When making a change,
+check the selected revision. When reporting an outcome, say what ran,
+where it ran and what happened.
 
 ## The Job
 
@@ -10,6 +17,7 @@ A DNL document should answer one of these questions:
 
 - Where should the agent start?
 - What does this domain mean?
+- Why does the rule exist, and what would justify changing it?
 - Which project or module owns this topic?
 - Which source files or repositories matter?
 - Which runbook should be used for this failure?

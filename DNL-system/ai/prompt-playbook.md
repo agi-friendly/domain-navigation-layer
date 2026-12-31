@@ -2,7 +2,8 @@
 name: "Prompt Playbook (Intent Recognition Strategy)"
 status: "draft"
 tags: ["playbook-dnl"]
-paths: {}
+paths:
+  "@selection.md": "{@DNL-system}/ai/doc-selection-rules.md"
 ---
 
 # Prompt Playbook (Intent Recognition Strategy)
@@ -17,7 +18,7 @@ This document explains how to turn an ambiguous prompt into a specific task in a
 
 ## Signal extraction
 
-Look for these signals first:
+Use `@selection.md` for the routing decision. Interpret keywords in the context of the requested action.
 
 ### Repository signal
 
@@ -25,7 +26,7 @@ Look for these signals first:
 
 ### System signal
 
-- The prompt mentions DNL rules, authoring, workflow, or guardrails.
+- The user asks about DNL rules, authoring, bundle lifecycle or guardrails.
 
 ### Domain signal
 
@@ -36,15 +37,15 @@ Look for these signals first:
 | Task type | Typical keywords | First place to look |
 | --- | --- | --- |
 | Bug analysis | broken, error, failing, regression | runbooks or troubleshooting docs |
-| Exploration | where, structure, explain | docs/index.md |
+| Exploration | where, structure, explain | the portal for the named subject |
 | Feature | add, change, build | the specific project docs |
 | Refactoring | clean up, split, simplify | the specific project docs |
 | Test | reproduce, test case | test or runbook docs |
-| Doc generation | write docs, README, guide | output-format.md |
+| Doc generation | write docs, README, guide | the owner of the requested document |
 
 ## Ambiguity handling
 
-If the prompt does not name a layer, ask one short question.
+If the target remains ambiguous after checking the nearest portal, ask one short question.
 
 Examples:
 
@@ -57,7 +58,7 @@ Examples:
 | --- | --- |
 | "Explain the docs layout" | `docs/index.md` |
 | "How do the rules work?" | `DNL-system/README.md` |
-| "Where should I put project notes?" | `docs/` or the relevant project folder |
+| "Where should I put project notes?" | workspace ownership rules and the working portal for active notes |
 | "Write a DNL guide" | `DNL-system/authoring/README.md` |
 
 ## Forbidden reactions

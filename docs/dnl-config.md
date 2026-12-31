@@ -213,6 +213,7 @@ Current behavior:
 - Ordinary query and QA do not check external targets on disk. Use the explicit local resolver to inspect a selected token.
 - `required` and `validate` remain logical metadata in ordinary QA; the explicit resolver checks the requested binding.
 - Optional `remote_url` accepts credential-free HTTPS or Git SSH identity. The local resolver checks the exact checkout root and its single local origin, without contacting the Git remote. It never searches or chooses a sibling worktree. This does not establish that an explicitly selected mapped drive or mount is physically local.
+- A matching `upstream` can help diagnose a different `origin` as a possible fork. It never authorizes the selection. A matching origin alone cannot distinguish worktrees, branches or revisions.
 - Real machine-specific paths should usually live in local context such as `PATHS.json`, not in the public config.
 
 Use external paths when a DNL needs to point across repositories.

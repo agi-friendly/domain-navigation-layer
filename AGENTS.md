@@ -1,6 +1,7 @@
 ---
 name: "Before answering:"
 paths:
+  "@config": "{@dnl-root}/dnl-config.toml"
   "@dnl-system.md": "{@dnl-root}/DNL-system/README.md"
   "@ai-context-loading.md": "{@dnl-root}/DNL-system/ai/context-loading.md"
   "@ai-doc-selection-rules.md": "{@dnl-root}/DNL-system/ai/doc-selection-rules.md"
@@ -19,11 +20,12 @@ paths:
   "@upstream-updates.md": "{@dnl-root}/docs/upstream-updates.md"
 ---
 
-# Before answering:
+# AI entrypoint
 - Treat this file as the AI entrypoint for the repository.
 - Read and follow `@dnl-system.md` as the system portal.
-- Use `@ai-context-loading.md` and `@ai-doc-selection-rules.md` to decide which documents to load next.
-- `@ai-local-context.md` when you need repository-local path mapping or current-user handoff.
+- Use `@ai-context-loading.md` and `@ai-doc-selection-rules.md` to select the next route by task and subject. Load only the relevant branch.
+- Resolve a document alias in its own YAML `paths`. Look up internal roots in `[paths.internal]` of `@config`, relative to this repository. Reading DNL needs no local path map.
+- Use `@ai-local-context.md` for an external source checkout or current-user handoff.
 - `@paths-json.md` and `@current-user-md.md` if the task depends on local context details.
 - If the task mentions a skill, use `.agents/skills/{skill}/SKILL.md` as the source of truth.
 - Read `@skills-readme.md` and `@multi-agent-skill-guide.md` only when you need the shared skill catalog or wrapper-maintenance rules.

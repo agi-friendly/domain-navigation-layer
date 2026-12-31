@@ -65,7 +65,7 @@ working/
 
 - When you are deciding where rough work belongs
 - When you need to decide whether working material should become DNL
-- When a prompt mentions working, promotion, archiving, or lifecycle rules
+- When the task concerns DNL bundle registration, promotion, archiving or lifecycle rules. Product history, working trees and archive features follow their own project routes.
 - When archive and history are being mixed together
 
 ## One-line summary

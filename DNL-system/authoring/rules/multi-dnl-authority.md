@@ -11,9 +11,11 @@ Some repositories use a strict hierarchical authority model for DNL documents.
 All AI agents and humans must interpret documents according to the rules below, for the layers that actually exist in the repository.
 
 ### Authority Order (from highest to lowest, when present)
-1. Shared layer DNL (`{@dnl-root}/docs/sample-dnl/README.md`)
-2. Product-level DNL (`{@dnl-root}/docs/sample-dnl/sample-product/README.md`)
-3. Project-level DNL (`{@dnl-root}/docs/sample-dnl/sample-product/sample-project/README.md`)
+1. Shared or organization policy
+2. Product rules and decisions
+3. Project-specific rules and implementation guidance
+
+This order governs policy. It cannot establish what a given revision implements or what a test run observed. Record any gap between the rule and the evidence.
 
 ### Interpretation Rules
 - Higher-level DNL documents define global concepts, policies, and constraints.

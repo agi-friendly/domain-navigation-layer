@@ -127,6 +127,47 @@ class LocalPathsTest(unittest.TestCase):
         self.git("remote", "set-url", "origin", "https://example.invalid/team/different")
         with self.assertRaisesRegex(LocalPathError, "does not match"):
             self.resolve("{@sample}")
+        self.git("remote", "add", "upstream", "git@example.invalid:team/sample.git")
+        self.write({"sample": str(linked)})
+        with self.assertRaisesRegex(LocalPathError, "possible fork"):
+            self.resolve("{@sample}")
+
+    def test_matching_upstream_only_explains_the_mismatch(self):
+        self.git("init")
+        self.git("remote", "add", "origin", "https://example.invalid/contributor/sample")
+        self.git("remote", "add", "upstream", "ssh://git@EXAMPLE.invalid:22/team/sample.git")
+        self.write({"sample": str(self.repo)})
+        result = subprocess.run([sys.executable, "-B", str(TOOLS / "paths.py"),
+                                 "--root", str(self.root), "{@sample}"],
+                                capture_output=True, text=True, check=False)
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("possible fork", result.stderr)
+        self.assertIn("Confirm", result.stderr)
+        self.assertIn("requires a matching origin", result.stderr)
+        self.assertNotIn("example.invalid", result.stderr)
+        self.assertNotIn(str(self.root), result.stderr)
+
+    def test_fork_hint_requires_two_unambiguous_local_identities(self):
+        official = "https://example.invalid/team/sample.git"
+        other = "https://example.invalid/contributor/sample.git"
+        invalid = "https://user:dummy@example.invalid/team/sample.git"
+        for origins, upstreams in (
+            ([], [official]), ([other, official], [official]), ([invalid], [official]),
+            ([other], []), ([other], [other]), ([other], [official, official]),
+            ([other], [invalid]),
+        ):
+            with self.subTest(origins=origins, upstreams=upstreams), tempfile.TemporaryDirectory(dir=self.root) as checkout:
+                self.git("init", checkout)
+                self.write({"sample": checkout})
+                for name, urls in (("origin", origins), ("upstream", upstreams)):
+                    for url in urls:
+                        self.git("-C", checkout, "config", "--add", f"remote.{name}.url", url)
+                with self.assertRaises(LocalPathError) as error:
+                    self.resolve("{@sample}")
+                self.assertNotIn("possible fork", str(error.exception))
+                self.assertNotIn("dummy", str(error.exception))
+                self.assertNotIn("example.invalid", str(error.exception))
 
     def test_remote_normalization_and_rejection(self):
         self.assertEqual(normalize_remote_url("git@example.invalid:team/sample.git"),

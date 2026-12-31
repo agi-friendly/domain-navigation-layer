@@ -57,8 +57,15 @@ origin to match that repository identity. This uses local metadata only,
 without contacting a Git remote or automatically discovering worktrees. A
 user-selected mapped drive or mounted filesystem may still involve operating
 system network I/O; the resolver does not guarantee physical locality.
-Identical origins on multiple
-worktrees do not select another checkout. Use the exact path for the task.
+A different origin with a matching local `upstream` suggests a possible
+fork and still fails verification. Confirm the intended repository. If the
+fork itself is a supported target, declare its own identity and select its
+own binding. Do not edit the official token or rewrite remotes to force a match.
+
+Several worktrees can share the same origin. Confirm the selected root,
+branch or detached state, HEAD and relevant local changes separately. A
+resolved path identifies a location. It does not prove that the checkout
+matches an evidence revision or that its behavior was tested.
 
 The resolver checks that the requested child stays inside the bound
 directory and exists. A failed check does not authorize a fallback.

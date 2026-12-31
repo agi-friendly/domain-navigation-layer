@@ -3,11 +3,12 @@ name: "ai - AI operating portal"
 status: "draft"
 tags: ["portal-dnl"]
 paths:
-  "@context-loading.md": "context-loading.md"
-  "@doc-selection-rules.md": "doc-selection-rules.md"
-  "@output-format.md": "output-format.md"
-  "@guardrails.md": "guardrails.md"
-  "@prompt-playbook.md": "prompt-playbook.md"
+  "@context-loading.md": "{@DNL-system}/ai/context-loading.md"
+  "@doc-selection-rules.md": "{@DNL-system}/ai/doc-selection-rules.md"
+  "@evidence.md": "{@DNL-system}/ai/source-evidence.md"
+  "@output-format.md": "{@DNL-system}/ai/output-format.md"
+  "@guardrails.md": "{@DNL-system}/ai/guardrails.md"
+  "@prompt-playbook.md": "{@DNL-system}/ai/prompt-playbook.md"
   "@local-context.md": "{@DNL-system}/ai/local-context/README.md"
   "@paths-json.md": "{@DNL-system}/ai/local-context/paths-json.md"
   "@current-user-md.md": "{@DNL-system}/ai/local-context/current-user-md.md"
@@ -34,8 +35,11 @@ The root `AGENTS.md` is the default AI entrypoint. Check automatic loading for t
 
 1. `@context-loading.md` - how to load only the needed context
 2. `@doc-selection-rules.md` - how to choose the next document
-3. `@output-format.md` - how to report findings and evidence
-4. `@guardrails.md` - global safety boundaries
+3. `@evidence.md` - how to verify implementation and runtime claims when needed
+4. `@output-format.md` - how to report findings and evidence
+5. `@guardrails.md` - global safety boundaries
+
+Use `@prompt-playbook.md` if the requested outcome is ambiguous.
 
 ## Repository-local context
 
@@ -52,14 +56,13 @@ When the prompt is about DNL writing or cleanup, route through authoring before 
 Signals include:
 
 - DNL improvement
-- documentation
-- README cleanup
+- canonical DNL documentation or portal cleanup
 - YAML `paths`
 - `@tokens`
 - local Markdown link cleanup
 - route improvement
 - `dnl-builder`
-- `working`, `working-to-dnl`, promotion, archive, or history cleanup
+- promotion of working material or archive moves that change canonical routes
 
 Read in this order:
 

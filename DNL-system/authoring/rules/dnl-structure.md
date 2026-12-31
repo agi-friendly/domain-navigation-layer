@@ -40,6 +40,8 @@ scripts/dnl/                       # official portable DNL executables and guide
   dnl_util_core/
   lint.py
   lint.md
+  paths.py
+  paths.md
   qa.py
   qa.md
   query.py
@@ -86,6 +88,7 @@ sample-product/
 
 The portable tooling boundary is:
 
+- `scripts/dnl/paths.py` with `scripts/dnl/paths.md` for an explicitly selected local binding
 - `scripts/dnl/tree.py` with `scripts/dnl/tree.md`
 - `scripts/dnl/query.py` with `scripts/dnl/query.md`
 - `scripts/dnl/lint.py` with `scripts/dnl/lint.md` for optional review hints
@@ -97,9 +100,16 @@ The portable tooling boundary is:
 
 ## Authoring rule
 
-Documentation work should start from the repository landing page and docs index.
-If the task is about maintaining DNL itself, read `DNL-system/README.md` first.
-Only move into optional domain layers after the target layer is known.
+Use the root agent entry and the system portal to select the task.
+The repository landing page and docs index are for reader documentation.
+For canonical DNL changes, follow the authoring portal, then the affected
+domain and its parent. Keep project instructions with their owner.
+
+When a route changes, try one question from its entry point. Can a reader
+find the constraint, the reason for it and the check that would reveal a
+regression? Fix missing routes or competing answers in the same change.
+Keep a short answer near its owner. Split a page when independent tasks
+need different evidence or when historical detail hides the current rule.
 
 The official tree, query, QA, and maintenance commands use `scripts/dnl`.
 Generated indexes and QA reports may remain under ignored `.agents/skills`

@@ -22,7 +22,11 @@ Credentials, repository scans, cloning and Git remote requests are out of
 scope. UNC/device paths and incompatible OS path syntax are rejected before
 directory probes. A mapped drive or mounted filesystem can involve OS-level
 network I/O; selecting it is a user choice, not a physical-locality guarantee. If shared config specifies a remote identity, verification reads
-only the selected Git checkout's local root and origin metadata.
+the selected checkout's local root and origin metadata. If a single valid
+origin differs, a matching local `upstream` can explain a possible fork.
+This still exits with a usage error and prints no resolved path. Confirm
+the intended checkout. A fork needs its own reviewed identity and binding.
+Do not relabel it by changing Git remotes or suppressing the check.
 
 Ordinary query, tree and QA deliberately keep logical links independent
 of local mappings. The Python 3.9+ runtime requires no TOML installation.
